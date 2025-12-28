@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html class="light" dir="rtl" lang="fa">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>IntelliInvest - هوش بازار</title>
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@100..900&amp;display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&amp;display=swap" rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#218380", // Teal
+                        "secondary": "#8f2d56", // Vintage Berry
+                        "accent": "#ffbc42", // Sunflower Gold
+                        "highlight": "#73d2de", // Frosted Blue
+                        "danger": "#d81159", // Raspberry Red
+                        "background-light": "#f8fafc", // Clean Slate-50 like background
+                        "background-dark": "#0f172a", // Deep dark background
+                        "slate-850": "#1e293b", // Custom dark shade for cards
+                        // Overriding defaults to match the requested palette mapping
+                        "slate": {
+                            50: "#f8fafc",
+                            100: "#f1f5f9",
+                            200: "#e2e8f0",
+                            300: "#cbd5e1",
+                            400: "#94a3b8",
+                            500: "#64748b",
+                            600: "#475569",
+                            700: "#334155",
+                            800: "#1e293b", // Dark Card BG
+                            900: "#0f172a", // Main Dark
+                        },
+                        "blue": {
+                            50: "#f0fdfa", // Very Light Teal
+                            100: "#ccfbf1", // Light Teal
+                            200: "#99f6e4",
+                            300: "#5eead4",
+                            400: "#73d2de", // Frosted Blue (Highlight)
+                            500: "#218380", // Primary Teal
+                            600: "#0d9488", // Darker Teal
+                            900: "#134e4a", // Deep Teal
+                        },
+                        "yellow": {
+                            400: "#ffbc42", // Sunflower Gold
+                        },
+                        "red": {
+                            400: "#d81159", // Raspberry Red
+                        },
+                        "green": {
+                            100: "#dcfce7",
+                            400: "#4ade80",
+                            500: "#22c55e",
+                            600: "#16a34a",
+                            900: "#14532d",
+                        }
+                    },
+                    fontFamily: {
+                        "display": ["Vazirmatn", "Manrope", "sans-serif"],
+                        "sans": ["Vazirmatn", "Manrope", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "0.75rem",
+                        "xl": "1rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #ffbc42;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8f2d56;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #218380;
+        }
+
+        @keyframes radar-ping {
+            0% {
+                transform: scale(1);
+                opacity: 0.8;
+            }
+
+            100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+
+        .animate-radar-ping {
+            animation: radar-ping 2s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background-light dark:bg-background-dark text-slate-900 dark:text-white font-display antialiased overflow-x-hidden">
+    <header
+        class="sticky top-0 z-50 w-full border-b border-slate-200 dark:border-slate-800 bg-background-light/90 dark:bg-background-dark/90 backdrop-blur-md">
+        <div class="px-4 md:px-10 py-3 mx-auto max-w-7xl flex items-center justify-between">
+            <div class="flex items-center gap-3 cursor-pointer">
+                <div class="flex items-center justify-center size-8 rounded bg-primary text-white">
+                    <span class="material-symbols-outlined text-[20px]">insights</span>
+                </div>
+                <h2 class="text-slate-900 dark:text-white text-lg font-bold tracking-tight">هوش بازار</h2>
+            </div>
+            <nav class="hidden md:flex items-center gap-8">
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors"
+                    href="#">راهکارها</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors"
+                    href="#">تحقیقات</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors"
+                    href="#">قیمت‌گذاری</a>
+                <a class="text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary text-sm font-medium transition-colors"
+                    href="#">درباره ما</a>
+            </nav>
+            <div class="flex gap-3">
+                <button
+                    class="hidden sm:flex items-center justify-center rounded-lg h-9 px-4 bg-transparent hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-900 dark:text-white text-sm font-bold border border-transparent transition-all">
+                    ورود
+                </button>
+                <button
+                    class="flex items-center justify-center rounded-lg h-9 px-4 bg-primary hover:bg-secondary text-white text-sm font-bold shadow-sm shadow-primary/20 transition-all">
+                    درخواست دمو
+                </button>
+            </div>
+        </div>
+    </header>
+    <section class="relative pt-12 pb-20 lg:pt-20 lg:pb-28 px-4 md:px-10">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+            <div class="flex flex-col gap-6 text-right max-w-2xl">
+                <div
+                    class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 w-fit border border-blue-100 dark:border-blue-800">
+                    <span class="size-2 rounded-full bg-secondary animate-pulse"></span>
+                    <span class="text-xs font-bold text-primary tracking-wide uppercase">موتور هوشمند جدید نسخه
+                        ۲.۰</span>
+                </div>
+                <h1
+                    class="text-slate-900 dark:text-white text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.3] tracking-tight">
+                    هوش بازار با <span
+                        class="text-transparent bg-clip-text bg-gradient-to-l from-primary to-secondary">سرعت نور</span>
+                </h1>
+                <p class="text-slate-500 dark:text-slate-400 text-lg sm:text-xl font-medium leading-relaxed max-w-lg">
+                    با تحلیل‌های مبتنی بر هوش مصنوعی، بینش‌های کاربردی کشف کنید. از روندهای کلان تا فرصت‌های خرد، آنچه
+                    بازار نادیده می‌گیرد را ببینید.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-3 mt-4 w-full max-w-md">
+                    <label class="relative flex-1 group">
+                        <div
+                            class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-slate-400">
+                            <span class="material-symbols-outlined text-[20px]">mail</span>
+                        </div>
+                        <input
+                            class="w-full h-12 pr-10 pl-4 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-850 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-primary/50 text-base"
+                            placeholder="ایمیل کاری خود را وارد کنید" type="email" />
+                    </label>
+                    <button
+                        class="h-12 px-6 rounded-lg bg-primary hover:bg-secondary text-white text-base font-bold shadow-lg shadow-primary/30 whitespace-nowrap transition-all">
+                        شروع کنید
+                    </button>
+                </div>
+                <div class="text-sm text-slate-400 dark:text-slate-500 font-medium">
+                    بدون نیاز به کارت اعتباری · ۱۴ روز استفاده رایگان
+                </div>
+            </div>
+            <div
+                class="relative w-full aspect-square lg:aspect-auto lg:h-[600px] rounded-2xl overflow-hidden shadow-2xl shadow-blue-900/10 border border-slate-200 dark:border-slate-800 group">
+                <div class="absolute -top-20 -left-20 size-80 bg-highlight/20 rounded-full blur-[100px]"></div>
+                <div
+                    class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 size-full bg-gradient-to-br from-slate-50 to-slate-100 dark:from-slate-800 dark:to-slate-900 flex items-center justify-center">
+                    <div
+                        class="relative w-[90%] h-[90%] bg-white dark:bg-slate-900 rounded-xl shadow-xl border border-slate-100 dark:border-slate-700 overflow-hidden flex flex-col">
+                        <div
+                            class="h-10 border-b border-slate-100 dark:border-slate-800 flex items-center px-4 gap-2 flex-row-reverse">
+                            <div class="size-2.5 rounded-full bg-red-400"></div>
+                            <div class="size-2.5 rounded-full bg-yellow-400"></div>
+                            <div class="size-2.5 rounded-full bg-green-400"></div>
+                        </div>
+                        <div class="flex-1 p-4 grid grid-cols-3 gap-4">
+                            <div class="col-span-2 flex flex-col gap-4">
+                                <div class="h-48 rounded bg-slate-50 dark:bg-slate-800 relative overflow-hidden"
+                                    data-alt="نمودار سهام با روند صعودی">
+                                    <svg class="w-full h-full text-primary" preserveAspectRatio="none"
+                                        viewBox="0 0 200 100">
+                                        <path d="M200,80 Q180,60 160,70 T120,40 T80,50 T40,20 T0,30 V100 H200 Z"
+                                            fill="currentColor" opacity="0.1"></path>
+                                        <path d="M200,80 Q180,60 160,70 T120,40 T80,50 T40,20 T0,30" fill="none"
+                                            stroke="currentColor" stroke-width="2"></path>
+                                    </svg>
+                                </div>
+                                <div class="flex-1 grid grid-cols-2 gap-4">
+                                    <div
+                                        class="rounded bg-slate-50 dark:bg-slate-800 p-3 flex flex-col justify-between">
+                                        <div
+                                            class="w-8 h-8 rounded bg-blue-100 dark:bg-blue-900/50 text-primary flex items-center justify-center mb-2">
+                                            <span class="material-symbols-outlined text-sm">trending_up</span>
+                                        </div>
+                                        <div class="h-2 w-16 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div>
+                                        <div class="h-4 w-24 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                    </div>
+                                    <div
+                                        class="rounded bg-slate-50 dark:bg-slate-800 p-3 flex flex-col justify-between">
+                                        <div
+                                            class="w-8 h-8 rounded bg-green-100 dark:bg-green-900/50 text-green-600 flex items-center justify-center mb-2">
+                                            <span class="material-symbols-outlined text-sm">pie_chart</span>
+                                        </div>
+                                        <div class="h-2 w-16 bg-slate-200 dark:bg-slate-700 rounded mb-1"></div>
+                                        <div class="h-4 w-24 bg-slate-300 dark:bg-slate-600 rounded"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-span-1 rounded bg-slate-50 dark:bg-slate-800 flex flex-col p-3 gap-2">
+                                <div class="h-4 w-full bg-slate-200 dark:bg-slate-700 rounded mb-2"></div>
+                                <div class="h-2 w-3/4 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                <div class="h-2 w-1/2 bg-slate-200 dark:bg-slate-700 rounded"></div>
+                                <div class="mt-auto space-y-2">
+                                    <div
+                                        class="h-8 w-full bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
+                                    </div>
+                                    <div
+                                        class="h-8 w-full bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
+                                    </div>
+                                    <div
+                                        class="h-8 w-full bg-white dark:bg-slate-700 rounded border border-slate-200 dark:border-slate-600">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- <section class="border-y border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 py-10">
+        <div class="max-w-7xl mx-auto px-4 md:px-10">
+            <h3 class="text-center text-xs font-bold tracking-widest text-slate-400 uppercase mb-8">مورد اعتماد موسسات
+                پیشرو</h3>
+            <div
+                class="flex flex-wrap justify-center items-center gap-12 lg:gap-20 opacity-60 grayscale hover:grayscale-0 transition-all duration-500">
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-700 dark:text-slate-300">
+                    <span class="material-symbols-outlined">account_balance</span>
+                    GoldmanS
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-700 dark:text-slate-300">
+                    <span class="material-symbols-outlined">assured_workload</span>
+                    JPMorg
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-700 dark:text-slate-300">
+                    <span class="material-symbols-outlined">currency_exchange</span>
+                    BlackRk
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-700 dark:text-slate-300">
+                    <span class="material-symbols-outlined">corporate_fare</span>
+                    Vanguard
+                </div>
+                <div class="flex items-center gap-2 font-bold text-xl text-slate-700 dark:text-slate-300">
+                    <span class="material-symbols-outlined">diamond</span>
+                    Fidelity
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <section class="py-20 px-4 md:px-10">
+        <div class="max-w-7xl mx-auto flex flex-col gap-16">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white mb-4">ابزارهای تحقیقاتی
+                        قدرتمند</h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg">پلتفرم مبتنی بر هوش مصنوعی ما، مزیتی را که در
+                        بازارهای پرنوسان امروزی نیاز دارید، فراهم می‌کند. حدس زدن را متوقف کنید و دانستن را شروع کنید.
+                    </p>
+                </div>
+                <a class="text-primary font-bold flex items-center gap-1 hover:gap-2 transition-all" href="#">
+                    مشاهده تمام ویژگی‌ها <span class="material-symbols-outlined text-sm rotate-180">arrow_forward</span>
+                </a>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">visibility</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">چشم‌انداز بازار</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        دریافت نمایی ۳۶۰ درجه از وضعیت فعلی بازار. شناسایی نقاط کور و کشف فرصت‌های پنهان با استفاده از
+                        تحلیل بصری داده‌های کلان.
+                    </p>
+                </div>
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">trending_up</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">ردیاب روندها</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        شناسایی الگوهای نوظهور قبل از فراگیر شدن. الگوریتم‌های ما تغییرات ظریف در رفتار مصرف‌کننده و
+                        داده‌های بازار را لحظه‌ای رصد می‌کنند.
+                    </p>
+                </div>
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">newspaper</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">ردیاب اخبار</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        پایش ۲۴ ساعته هزاران منبع خبری معتبر. دسته‌بندی هوشمند و تحلیل تأثیر اخبار بر دارایی‌های شما
+                        برای واکنش سریع‌تر به رویدادها.
+                    </p>
+                </div>
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">rocket_launch</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">یابنده فناوری‌های نوظهور</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        کشف استارتاپ‌ها و تکنولوژی‌های تحول‌آفرین در مراحل اولیه. پیش‌بینی برندگان آینده با استفاده از
+                        شاخص‌های نوآوری و جذب سرمایه.
+                    </p>
+                </div>
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">groups</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">دیگران چه می‌کنند</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        تحلیل رفتار جمعی سرمایه‌گذاران و نهادهای مالی. درک جریان پول هوشمند و احساسات حاکم بر بازار برای
+                        تصمیم‌گیری آگاهانه‌تر.
+                    </p>
+                </div>
+                <div
+                    class="group p-8 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-primary/50 dark:hover:border-primary/50 hover:shadow-xl hover:shadow-primary/5 transition-all duration-300">
+                    <div
+                        class="size-12 rounded-lg bg-blue-50 dark:bg-blue-900/20 text-primary flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-3xl">find_in_page</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-3">یابنده منابع</h3>
+                    <p class="text-slate-500 dark:text-slate-400 leading-relaxed">
+                        یافتن مرتبط‌ترین منابع و داده‌ها بر اساس اولویت‌های شما. موتور جستجوی هوشمند ما محتوای تخصصی را
+                        متناسب با استراتژی شما فیلتر می‌کند.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section
+        class="py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 overflow-hidden relative">
+        <div class="max-w-7xl mx-auto px-4 md:px-10">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div class="relative order-2 lg:order-1">
+                    <div
+                        class="absolute -inset-4 bg-gradient-to-r from-primary/10 to-secondary/10 rounded-full blur-3xl opacity-50">
+                    </div>
+                    <div
+                        class="relative w-full aspect-square max-w-[500px] mx-auto bg-white dark:bg-slate-850 rounded-full border border-slate-200 dark:border-slate-700 shadow-2xl p-6 md:p-12 flex items-center justify-center">
+                        <div
+                            class="absolute inset-0 m-auto w-[90%] h-[90%] border border-slate-100 dark:border-slate-700 rounded-full">
+                        </div>
+                        <div
+                            class="absolute inset-0 m-auto w-[65%] h-[65%] border border-slate-100 dark:border-slate-700 rounded-full">
+                        </div>
+                        <div
+                            class="absolute inset-0 m-auto w-[40%] h-[40%] border border-slate-100 dark:border-slate-700 rounded-full bg-slate-50/50 dark:bg-slate-800/50">
+                        </div>
+                        <div class="absolute inset-0 m-auto w-full h-[1px] bg-slate-100 dark:bg-slate-700"></div>
+                        <div class="absolute inset-0 m-auto w-[1px] h-full bg-slate-100 dark:bg-slate-700"></div>
+                        <div class="absolute top-[20%] left-[30%] group cursor-pointer z-10">
+                            <div class="size-3 rounded-full bg-primary relative">
+                                <div class="absolute inset-0 rounded-full bg-primary animate-radar-ping"></div>
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20 pointer-events-none">
+                                هوش مصنوعی مولد</div>
+                        </div>
+                        <div class="absolute top-[35%] right-[25%] group cursor-pointer z-10">
+                            <div class="size-3 rounded-full bg-secondary relative">
+                                <div class="absolute inset-0 rounded-full bg-secondary animate-radar-ping"
+                                    style="animation-delay: 0.5s"></div>
+                            </div>
+                            <div
+                                class="absolute bottom-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20 pointer-events-none">
+                                محاسبات کوانتومی</div>
+                        </div>
+                        <div class="absolute bottom-[30%] left-[40%] group cursor-pointer z-10">
+                            <div class="size-3 rounded-full bg-accent relative">
+                                <div class="absolute inset-0 rounded-full bg-accent animate-radar-ping"
+                                    style="animation-delay: 1.2s"></div>
+                            </div>
+                            <div
+                                class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20 pointer-events-none">
+                                انرژی‌های سبز</div>
+                        </div>
+                        <div class="absolute bottom-[25%] right-[35%] group cursor-pointer z-10">
+                            <div class="size-3 rounded-full bg-highlight relative">
+                                <div class="absolute inset-0 rounded-full bg-highlight animate-radar-ping"
+                                    style="animation-delay: 0.8s"></div>
+                            </div>
+                            <div
+                                class="absolute top-4 left-1/2 -translate-x-1/2 bg-slate-900 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-20 pointer-events-none">
+                                بیوتکنولوژی</div>
+                        </div>
+                        <div class="absolute top-[50%] left-[50%] -translate-x-1/2 -translate-y-1/2 text-center z-0">
+                            <span class="text-xs font-bold text-slate-400 uppercase tracking-widest block mb-1">مرکز
+                                رادار</span>
+                            <span class="text-lg font-bold text-slate-900 dark:text-white">نوآوری</span>
+                        </div>
+                        <div
+                            class="absolute -top-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-500 bg-white dark:bg-slate-900 px-2">
+                            پذیرش بالا</div>
+                        <div
+                            class="absolute -bottom-6 left-1/2 -translate-x-1/2 text-xs font-medium text-slate-500 bg-white dark:bg-slate-900 px-2">
+                            مرحله تحقیق</div>
+                        <div
+                            class="absolute -left-8 top-1/2 -translate-y-1/2 -rotate-90 text-xs font-medium text-slate-500">
+                            فناوری</div>
+                        <div
+                            class="absolute -right-8 top-1/2 -translate-y-1/2 rotate-90 text-xs font-medium text-slate-500">
+                            بازار</div>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-6 order-1 lg:order-2 text-right">
+                    <div class="inline-flex items-center gap-2 text-primary font-bold text-sm uppercase tracking-wide">
+                        <span class="material-symbols-outlined text-lg">radar</span>
+                        رادار علم و فناوری
+                    </div>
+                    <h2 class="text-3xl md:text-4xl font-bold text-slate-900 dark:text-white">
+                        آینده را <span class="text-secondary">زودتر از همه</span> ببینید
+                    </h2>
+                    <p class="text-slate-500 dark:text-slate-400 text-lg leading-relaxed">
+                        با بخش جدید «رادار علم»، ما فراتر از داده‌های مالی سنتی می‌رویم. این ابزار با تلفیق شاخص‌های ۱۰
+                        گانه، تصویری ۳۶۰ درجه از وضعیت فناوری‌ها و پتانسیل بازار ارائه می‌دهد تا راه‌حل‌های پنهان برای
+                        پیچیده‌ترین مشکلات را آشکار کند.
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 my-2">
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-blue-50 dark:bg-blue-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-primary text-lg">query_stats</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های کمی بازار</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-pink-50 dark:bg-pink-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-secondary text-lg">groups</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های کمی مشتری</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-yellow-50 dark:bg-yellow-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-accent text-lg">attach_money</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های مالی</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-cyan-50 dark:bg-cyan-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-highlight text-lg">memory</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">فنی و تکنولوژی</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-slate-100 dark:bg-slate-700 flex items-center justify-center shrink-0">
+                                <span
+                                    class="material-symbols-outlined text-slate-600 dark:text-slate-300 text-lg">precision_manufacturing</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های عملیاتی</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-purple-50 dark:bg-purple-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-purple-500 text-lg">campaign</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های بازاریابی</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-indigo-50 dark:bg-indigo-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-indigo-500 text-lg">sell</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های
+                                قیمت‌گذاری</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-red-50 dark:bg-red-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-danger text-lg">shield_with_heart</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">شاخص‌های کمی ریسک</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-orange-50 dark:bg-orange-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-orange-500 text-lg">gavel</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">قانونی و انطباق</span>
+                        </div>
+                        <div
+                            class="flex items-center gap-3 p-3 rounded-lg bg-white dark:bg-slate-800 border border-slate-100 dark:border-slate-700 shadow-sm transition-transform hover:scale-105">
+                            <div
+                                class="size-8 rounded-full bg-green-50 dark:bg-green-900/30 flex items-center justify-center shrink-0">
+                                <span class="material-symbols-outlined text-green-500 text-lg">eco</span>
+                            </div>
+                            <span class="text-xs font-bold text-slate-700 dark:text-slate-200">پایداری و ESG</span>
+                        </div>
+                    </div>
+                    <div>
+                        <button
+                            class="inline-flex items-center gap-2 text-white bg-slate-900 dark:bg-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-slate-200 px-6 py-3 rounded-lg font-bold transition-all shadow-lg hover:shadow-xl">
+                            کاوش در رادار علم
+                            <span class="material-symbols-outlined text-sm rotate-180">arrow_right_alt</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="py-20 bg-slate-50 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 md:px-10">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-4">غوطه‌وری در داده‌ها</h2>
+                <p class="text-slate-500 dark:text-slate-400">پیش‌بینی آینده با کمک وضعیت کنونی فناوری و پتانسیل‌های
+                    کشور، شرکت‌ها یا مناطق جغرافیایی با تحلیل داده‌ها از منابع مختلف (کلان داده).</p>
+            </div>
+            <div class="flex justify-center mb-8">
+                <div
+                    class="inline-flex p-1 rounded-lg bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+                    <button class="px-6 py-2 rounded-md bg-primary text-white font-medium shadow-sm text-sm">نمای
+                        کلان</button>
+                    <button
+                        class="px-6 py-2 rounded-md text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-sm">پتانسیل
+                        منطقه‌ای</button>
+                    <button
+                        class="px-6 py-2 rounded-md text-slate-600 dark:text-slate-300 font-medium hover:bg-slate-50 dark:hover:bg-slate-700 transition-colors text-sm">فناوری‌های
+                        آینده</button>
+                </div>
+            </div>
+            <div
+                class="relative rounded-2xl overflow-hidden shadow-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-850">
+                <div
+                    class="absolute inset-0 bg-gradient-to-t from-background-light dark:from-background-dark via-transparent to-transparent z-10 opacity-20">
+                </div>
+                <div
+                    class="h-14 border-b border-slate-200 dark:border-slate-700 flex items-center px-6 justify-between bg-white dark:bg-slate-850">
+                    <div class="flex gap-2">
+                        <div class="h-3 w-3 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+                        <div class="h-3 w-3 rounded-full bg-slate-300 dark:bg-slate-600"></div>
+                    </div>
+                    <div class="h-2 w-32 bg-slate-200 dark:bg-slate-700 rounded-full"></div>
+                </div>
+                <div class="w-full h-[500px] bg-cover bg-center"
+                    data-alt="رابط کاربری داشبورد مالی با نمودارهای شمعی و جداول داده در صفحه تاریک"
+                    style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuA6Pxzp-pekF_IjKdA69_xQS-rDTfR630Nd4-c5bXqIYBs41WPHSeM701L-DnFYEKyqaCyL1jU5wA7a-eUkqMR6Yxo8fNQqDjxZxPGgAbS4LxZrvhpD4plwcUrNvC2BtOWfAbtYe2VMd-lUQoEqY9jsnwy9hTTktvrAOxKPCxj9-boyTvJk48I4aanH7kNsPn1TNA5eeZD5QxFZKkEFc8S4NHNqUdZIrn1_wsHTje0e5kqC_tH7UidR0yLA_ASOfbBOBxlrUioV7UqK');">
+                    <div class="w-full h-full bg-slate-900/60 backdrop-blur-[2px] p-6 flex items-center justify-center">
+                        <div class="text-center">
+                            <span class="material-symbols-outlined text-white text-6xl opacity-80 mb-4">analytics</span>
+                            <h3 class="text-white text-xl font-bold mb-2">تحلیل پیشرفته کلان داده</h3>
+                            <button
+                                class="px-6 py-2 rounded-full bg-white text-primary font-bold text-sm hover:bg-blue-50 transition-colors">شروع
+                                استفاده آزمایشی رایگان</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- <section class="py-20 px-4 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 dark:text-white mb-12 text-center">نظر وال استریت</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div
+                    class="p-6 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 flex flex-col gap-4">
+                    <div class="flex gap-1 text-yellow-400">
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        "عمق داده‌های اینجا جایگزین سه ابزار دیگر در پشته ما شد. تحلیل احساسات برای معاملات کوتاه‌مدت به
+                        طرز عجیبی دقیق است."
+                    </p>
+                    <div class="flex items-center gap-3 mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                            data-alt="تصویر جین دو"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBjU7LHQ4URVJEESoCcDbyo2RlU-6C8DWeZl5DKmVhVVzRyD35CPblhGOPpGzUoo8AaWekKj7BebdtsLqX-P8yOxQdg3PRdKskMAApMA1tfHa66NRygLgutY_51BdPyUiSNl34C2A0twgv0nni7fz7uJ3ZaVty4kZJRxcHJ4M7yzAkWPhji_O5hhRg6kPy32JCHbLXop2WXXipbhVtqgy2n8MOpLSs0yjdlDwX7BgIjLtfhP-oPF327bnqIgeBL3U_kv61LCDpAtwHL'); background-size: cover; background-position: center;">
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">جین دو</div>
+                            <div class="text-xs text-slate-500">مدیر صندوق پوشش ریسک</div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 flex flex-col gap-4">
+                    <div class="flex gap-1 text-yellow-400">
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        "IntelliInvest به ما کمک می‌کند تا سیگنال را از نویز تشخیص دهیم. رابط کاربری تمیز و سریع است و
+                        مدل‌های پیش‌بینی آلفای ما را به طور قابل توجهی بهبود بخشیده‌اند."
+                    </p>
+                    <div class="flex items-center gap-3 mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                            data-alt="تصویر مایکل راس"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDDBbdiOjH81N_Ylo2gvNZ1RXeQAkGg7EB7XDdCQryXecVrnJrKwsgtPsVtDnlS8P6Pd7CM3YTswLxvzTNP3KMdXrHNl_XpRxnHQgfZQ2JNKqHXNSns0aIlErT-q8UmpifVX-3seP4BP8pCfpkQCOCdlyoZG88Z0WL3d03wU09-sgNFrxeq8VA92vIuTqUtY7Wjfrhc19Sr6-9X_OtVgHSMi3DWJA7ZqDYCw_s0kyN5iu0n5IwTW4fFypCQJ1MgxL0PC1zALstc6ON7'); background-size: cover; background-position: center;">
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">مایکل راس</div>
+                            <div class="text-xs text-slate-500">تحلیلگر کمی</div>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="p-6 rounded-xl bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 flex flex-col gap-4">
+                    <div class="flex gap-1 text-yellow-400">
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                        <span class="material-symbols-outlined text-sm fill-current">star</span>
+                    </div>
+                    <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                        "بالاخره یک پلتفرم تحقیقاتی که احساس مدرن بودن می‌دهد. دیگر خبری از ترمینال‌های دست و پا گیر
+                        نیست. فقط داده‌های خالص و کاربردی که به زیبایی ارائه می‌شوند."
+                    </p>
+                    <div class="flex items-center gap-3 mt-auto pt-4 border-t border-slate-100 dark:border-slate-800">
+                        <div class="size-10 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden"
+                            data-alt="تصویر دیوید چن"
+                            style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAElKFYJ2FZISupfxCt3V9RfOmDINBf5I5pXfPcoYqVN9KItrLb9j2xeBIO6xVT-hhNTZYI435r4BX0rEH7rAcO0aOoTnKl9l74Rl5_bPeM54MDE4FFckOr_L78bbxcNj6iPmzgzOEhEUd0V9MsREmHqAWpKRjNile3cc2cf3mjhWfY0X-g9o_y74bAIrfqJSDuVkYVvFH76_Yb8n2UDXuDkUMyTGXTI9_VZffVMT4oZqsnEUiOyZXgPTskwS5cbYjb8akKk-_6QzeV'); background-size: cover; background-position: center;">
+                        </div>
+                        <div>
+                            <div class="text-sm font-bold text-slate-900 dark:text-white">دیوید چن</div>
+                            <div class="text-xs text-slate-500">مدیر پورتفولیو</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section> -->
+    <section class="py-20 px-4 md:px-10">
+        <div
+            class="max-w-7xl mx-auto rounded-3xl bg-gradient-to-br from-primary to-secondary text-white overflow-hidden relative">
+            <div class="absolute top-0 left-0 p-20 opacity-10">
+                <span class="material-symbols-outlined text-[300px]">show_chart</span>
+            </div>
+            <div class="relative z-10 p-12 md:p-20 flex flex-col md:flex-row items-center justify-between gap-10">
+                <div class="max-w-xl">
+                    <h2 class="text-3xl md:text-4xl font-bold mb-4">آماده‌اید از بازار پیشی بگیرید؟</h2>
+                    <p class="text-blue-50 text-lg mb-8">به جمع بیش از ۱۵,۰۰۰ سرمایه‌گذاری بپیوندید که برای تحقیقات
+                        روزانه بازار خود به IntelliInvest اعتماد دارند. همین امروز دوره آزمایشی ۱۴ روزه خود را شروع
+                        کنید.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button
+                            class="px-8 py-3 bg-white text-primary font-bold rounded-lg hover:bg-blue-50 transition-colors shadow-lg">شروع
+                            استفاده آزمایشی رایگان</button>
+                        <button
+                            class="px-8 py-3 bg-transparent border border-white/30 text-white font-bold rounded-lg hover:bg-white/10 transition-colors">تماس
+                            با بخش فروش</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 pt-16 pb-8 px-4 md:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 mb-16">
+                <div class="col-span-2 lg:col-span-2">
+                    <div class="flex items-center gap-2 mb-4">
+                        <div class="flex items-center justify-center size-6 rounded bg-primary text-white">
+                            <span class="material-symbols-outlined text-[14px]">insights</span>
+                        </div>
+                        <span class="text-slate-900 dark:text-white font-bold text-lg">IntelliInvest</span>
+                    </div>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm leading-relaxed max-w-xs mb-6">
+                        توانمندسازی سرمایه‌گذاران با داده‌های سطح نهادی و بینش‌های مبتنی بر هوش مصنوعی. ساخته شده برای
+                        چشم‌انداز مالی مدرن.
+                    </p>
+                    <div class="flex gap-4">
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">public</span></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">alternate_email</span></a>
+                        <a class="text-slate-400 hover:text-primary transition-colors" href="#"><span
+                                class="material-symbols-outlined">rss_feed</span></a>
+                    </div>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">محصول</h4>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">ویژگی‌ها</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">ادغام‌ها</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">قیمت‌گذاری</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">دسترسی API</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">شرکت</h4>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">درباره ما</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">فرصت‌های شغلی</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">بلاگ</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">تماس با ما</a>
+                </div>
+                <div class="flex flex-col gap-4">
+                    <h4 class="text-slate-900 dark:text-white font-bold text-sm uppercase tracking-wider">قوانین</h4>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">سیاست حفظ حریم
+                        خصوصی</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">شرایط خدمات</a>
+                    <a class="text-slate-500 dark:text-slate-400 hover:text-primary text-sm" href="#">امنیت</a>
+                </div>
+            </div>
+            <div
+                class="pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-slate-400 dark:text-slate-500 text-sm">© ۲۰۲۴ شرکت IntelliInvest. تمامی حقوق محفوظ است.
+                </p>
+                <div class="flex items-center gap-2">
+                    <div class="size-2 rounded-full bg-green-500"></div>
+                    <span class="text-slate-500 dark:text-slate-400 text-sm font-medium">سیستم عملیاتی است</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
